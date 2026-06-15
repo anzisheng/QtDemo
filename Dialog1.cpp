@@ -1,35 +1,26 @@
 #include "Dialog1.h"
-
 #include <QDebug>
-#include <QLabel>
-#include <QLineEdit>
-#include <QPushButton>
-#include <QVBoxLayout>
 
 Dialog1::Dialog1(QWidget* parent)
     : QDialog(parent)
 {
-    setWindowTitle(QStringLiteral("对话框 1"));
-    setMinimumSize(300, 150);
+    ui.setupUi(this);
 
-    auto* layout = new QVBoxLayout(this);
+    // 连接确定按钮
+    connect(ui.okButton, &QPushButton::clicked, this, &Dialog1::onOkClicked);
 
-    auto* label = new QLabel(QStringLiteral("这是第一个对话框"), this);
-    label->setAlignment(Qt::AlignCenter);
-    layout->addWidget(label);
-
-    m_lineEdit = new QLineEdit(this);
-    m_lineEdit->setPlaceholderText(QStringLiteral("请输入内容..."));
-    layout->addWidget(m_lineEdit);
-
-    m_okButton = new QPushButton(QStringLiteral("确定"), this);
-    layout->addWidget(m_okButton);
-
-    connect(m_okButton, &QPushButton::clicked, this, &Dialog1::onOkClicked);
+    // 输入框数值变化驱动仪表盘
+    connect(ui.lineEdit, &QLineEdit::textChanged, this, [this](const QString& text) {
+        bool ok;
+        double val = text.toDouble(&ok);
+        if (ok && val >= 0 && val <= 100) {
+            ui.gauge->setValue(val / 100.0);
+        }
+        });
 }
 
 void Dialog1::onOkClicked()
 {
-    qDebug() << "对话框1 输入内容:" << m_lineEdit->text();
+    qDebug() << "压力对话框输入内容:" << ui.lineEdit->text();
     accept();
 }

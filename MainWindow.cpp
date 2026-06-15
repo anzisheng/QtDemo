@@ -6,8 +6,6 @@ MainWindow::MainWindow(QWidget* parent)
     : QMainWindow(parent)
 {
     ui.setupUi(this);
-
-    // 固定按钮大小：宽度280，高度200
     ui.btnPressure->setFixedSize(280, 200);
     ui.btnHydraulic->setFixedSize(280, 200);
 

@@ -25,7 +25,7 @@
     <item>
      <widget class="QPushButton" name="btnHydraulic">
       <property name="text">
-       <string>液压表</string>
+       <string>液位表</string>
       </property>
      </widget>
     </item>

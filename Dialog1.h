@@ -2,9 +2,7 @@
 #define DIALOG1_H
 
 #include <QDialog>
-
-class QLineEdit;
-class QPushButton;
+#include "ui_Dialog1.h"
 
 class Dialog1 : public QDialog
 {
@@ -18,8 +16,7 @@ private slots:
     void onOkClicked();
 
 private:
-    QLineEdit* m_lineEdit = nullptr;
-    QPushButton* m_okButton = nullptr;
+    Ui::Dialog1 ui;
 };
 
 #endif // DIALOG1_H

@@ -11,12 +11,15 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 add_executable(QtDemo
     main.cpp
     mainwindow.ui
+    dialog1.ui
     MainWindow.h
     MainWindow.cpp
     Dialog1.h
     Dialog1.cpp
     Dialog2.h
     Dialog2.cpp
+    GaugeWidget.h
+    GaugeWidget.cpp
 )
 
 target_link_libraries(QtDemo PRIVATE Qt6::Widgets)
